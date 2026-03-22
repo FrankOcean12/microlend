@@ -1,0 +1,143 @@
+/* ============================================
+   PREMIUM ENTERPRISE ECOSYSTEM (RESTORED & FIXED)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,800;1,800&display=swap');
+
+:root {
+    --bg-obsidian: #010409;
+    --accent-cyan: #00f2ff;
+    --accent-purple: #7c3aed;
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --input-bg: rgba(255, 255, 255, 0.03);
+    --input-border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-obsidian);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* THE PREMIUM BACKGROUND SYSTEM (FIXES WHITE SCREEN) */
+.premium-bg {
+    background: var(--bg-obsidian);
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.premium-bg::before, .premium-bg::after {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.15;
+    animation: orb-float 20s infinite alternate;
+}
+
+.premium-bg::before { background: var(--accent-cyan); top: -20%; left: -10%; }
+.premium-bg::after { background: var(--accent-purple); bottom: -20%; right: -10%; animation-delay: -10s; }
+
+@keyframes orb-float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(150px, 150px) scale(1.3); }
+}
+
+.grid-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+/* PROFESSIONAL UI MODULES */
+.dent-header-italic {
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    line-height: 0.85;
+}
+
+.dent-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(0, 242, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.feature-card-prof {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 32px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.feature-card-prof:hover {
+    transform: translateY(-8px) scale(1.02) rotateX(2deg) rotateY(2deg);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(0, 242, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.saas-input {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: white !important;
+    padding: 18px 24px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.saas-input:focus {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 25px rgba(0, 242, 255, 0.1) !important;
+}
+
+.btn-dent-cyan {
+    background: var(--accent-cyan) !important;
+    color: #020617 !important;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 20px 40px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+    transition: 0.3s;
+}
+
+.btn-dent-cyan:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.5);
+}
+
+/* AUTH SPECIFIC (SPLIT SCREEN) */
+.split-auth-container { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 100vh; }
+.auth-marketing-side { display: flex; flex-direction: column; justify-content: center; padding: 100px; }
+.auth-form-side { display: flex; flex-direction: column; justify-content: center; padding: 100px; background: #000; }
+.demo-access-panel { margin-top: 48px; border-radius: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); }
+.demo-account-row { display: flex; justify-content: space-between; padding: 14px 20px; border-radius: 12px; margin: 8px; font-size: 11px; font-weight: 700; }
